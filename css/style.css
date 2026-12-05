@@ -190,3 +190,22 @@ footer{background:#083b33;color:#d3e4dc;padding:25px 0}
   .footer-inner{align-items:flex-start;flex-direction:column}
   .login-card{padding:28px 22px}
 }
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid #ffffff;
+  border-radius: 9px;
+  padding: 11px 20px;
+  background: transparent;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.home-button:hover {
+  background: white;
+  color: #176b4b;
+}
