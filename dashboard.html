@@ -1,33 +1,413 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b4b">
   <title>لوحة إدارة مسابقة التميز البيئي</title>
   <link rel="stylesheet" href="css/style.css">
+
   <style>
-    body{font-family:Tahoma,Arial,sans-serif;background:#f4f8f5;color:#20352b;margin:0}
-    .top{background:#176b4b;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-    .wrap{max-width:1100px;margin:35px auto;padding:0 18px}
-    .panel{background:#fff;border-radius:18px;padding:26px;box-shadow:0 8px 28px #183c2b12}
-    .panel h1{color:#176b4b;margin-top:0}
-    .notice{background:#edf7f1;border-right:4px solid #279363;padding:16px;border-radius:10px;line-height:1.9}
-    button{border:0;border-radius:9px;padding:11px 18px;background:#fff;color:#176b4b;font-weight:bold;cursor:pointer}
-    .muted{color:#66756d;line-height:1.9}
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f4f8f5;
+      color: #20352b;
+      margin: 0;
+    }
+
+    .top {
+      background: #176b4b;
+      color: white;
+      padding: 22px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .top strong { font-size: 19px; }
+
+    .logout {
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 20px;
+      background: white;
+      color: #176b4b;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 8px 28px #183c2b12;
+    }
+
+    .panel h1 {
+      color: #176b4b;
+      margin-top: 0;
+    }
+
+    .notice {
+      background: #edf7f1;
+      border-right: 4px solid #279363;
+      padding: 16px;
+      border-radius: 10px;
+      line-height: 1.9;
+    }
+
+    .muted {
+      color: #66756d;
+      line-height: 1.9;
+    }
+
+    .criteria-title {
+      text-align: center;
+      color: #176b4b;
+      margin: 35px 0 8px;
+      font-size: 25px;
+    }
+
+    .criteria-description {
+      text-align: center;
+      color: #718078;
+      margin-bottom: 25px;
+      line-height: 1.8;
+    }
+
+    .criteria-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .criterion-btn {
+      width: 100%;
+      min-height: 100px;
+      border: 1px solid #dcebe2;
+      border-radius: 15px;
+      background: #fff;
+      color: #176b4b;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-align: right;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .criterion-btn:hover {
+      background: #edf7f1;
+      border-color: #279363;
+      transform: translateY(-3px);
+      box-shadow: 0 7px 18px #176b4b16;
+    }
+
+    .pdf-icon {
+      width: 53px;
+      height: 53px;
+      flex-shrink: 0;
+      background: #fcebea;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+    }
+
+    .criterion-info {
+      flex: 1;
+    }
+
+    .criterion-info strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 7px;
+    }
+
+    .criterion-info small {
+      color: #78877e;
+      font-size: 12px;
+    }
+
+    .open-label {
+      font-size: 13px;
+      white-space: nowrap;
+      color: #279363;
+      font-weight: bold;
+    }
+
+    /* نافذة عرض PDF */
+
+    .pdf-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #10251dcc;
+      padding: 15px;
+    }
+
+    .pdf-modal.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pdf-toolbar {
+      background: #176b4b;
+      color: white;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: 12px 12px 0 0;
+      flex-wrap: wrap;
+    }
+
+    .pdf-toolbar strong {
+      font-size: 17px;
+    }
+
+    .pdf-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pdf-actions button {
+      border: 0;
+      border-radius: 7px;
+      padding: 9px 14px;
+      background: white;
+      color: #176b4b;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .pdf-frame {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      border: 0;
+      background: #e8e8e8;
+      border-radius: 0 0 12px 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #78877e;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .criteria-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel { padding: 18px; }
+
+      .criterion-btn { min-height: 85px; }
+
+      .pdf-modal { padding: 5px; }
+
+      .pdf-toolbar strong { font-size: 14px; }
+
+      .pdf-actions button {
+        padding: 8px;
+        font-size: 12px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <header class="top">
-    <div><strong>قطاع شئون خدمة المجتمع وتنمية البيئة</strong><br>كلية طب الأسنان – جامعة المنوفية</div>
-    <button id="logoutButton">تسجيل الخروج</button>
-  </header>
-  <main class="wrap">
-    <section class="panel">
-      <h1>لوحة إدارة مسابقة التميز البيئي</h1>
-      <p class="notice">تم تسجيل الدخول بنجاح. هذه الصفحة محمية بحساب المسؤول المعتمد.</p>
-      <p class="muted">سيتم في الخطوة التالية إضافة صفحات المعايير السبعة ورفع المستندات والأدلة الخاصة بكل معيار، وفقًا للمحتوى الوارد في ملف المسابقة.</p>
-    </section>
-  </main>
-  <script type="module" src="js/auth-guard.js"></script>
+
+<header class="top">
+  <div>
+    <strong>قطاع شئون خدمة المجتمع وتنمية البيئة</strong>
+    <br>
+    كلية طب الأسنان – جامعة المنوفية
+  </div>
+
+  <button class="logout" id="logoutButton">
+    تسجيل الخروج
+  </button>
+</header>
+
+<main class="wrap">
+
+  <section class="panel">
+
+    <h1>لوحة إدارة مسابقة التميز البيئي</h1>
+
+    <p class="notice">
+      تم تسجيل الدخول بنجاح. هذه الصفحة محمية بحساب المسؤول المعتمد.
+    </p>
+
+    <h2 class="criteria-title">معايير التميز البيئي السبعة</h2>
+
+    <p class="criteria-description">
+      اختر المعيار المطلوب للاطلاع على ملف PDF الخاص به وتصفح المستند داخل الموقع.
+    </p>
+
+    <div class="criteria-grid" id="criteriaGrid">
+
+      <button class="criterion-btn" data-file="standard-1.pdf" data-title="المعيار الأول">
+        <span class="pdf-icon">📕</span>
+        <span class="criterion-info">
+          <strong>المعيار الأول</strong>
+          <small>ملف PDF للتصفح</small>
+        </span>
+        <span class="open-label">عرض الملف ←</span>
+      </button>
+
+      <button class="criterion-btn" data-file="standard-2.pdf" data-title="المعيار الثاني">
+        <span class="pdf-icon">📕</span>
+        <span class="criterion-info">
+          <strong>المعيار الثاني</strong>
+          <small>ملف PDF للتصفح</small>
+        </span>
+        <span class="open-label">عرض الملف ←</span>
+      </button>
+
+      <button class="criterion-btn" data-file="standard-3.pdf" data-title="المعيار الثالث">
+        <span class="pdf-icon">📕</span>
+        <span class="criterion-info">
+          <strong>المعيار الثالث</strong>
+          <small>ملف PDF للتصفح</small>
+        </span>
+        <span class="open-label">عرض الملف ←</span>
+      </button>
+
+      <button class="criterion-btn" data-file="standard-4.pdf" data-title="المعيار الرابع">
+        <span class="pdf-icon">📕</span>
+        <span class="criterion-info">
+          <strong>المعيار الرابع</strong>
+          <small>ملف PDF للتصفح</small>
+        </span>
+        <span class="open-label">عرض الملف ←</span>
+      </button>
+
+      <button class="criterion-btn" data-file="standard-5.pdf" data-title="المعيار الخامس">
+        <span class="pdf-icon">📕</span>
+        <span class="criterion-info">
+          <strong>المعيار الخامس</strong>
+          <small>ملف PDF للتصفح</small>
+        </span>
+        <span class="open-label">عرض الملف ←</span>
+      </button>
+
+      <button class="criterion-btn" data-file="standard-6.pdf" data-title="المعيار السادس">
+        <span class="pdf-icon">📕</span>
+        <span class="criterion-info">
+          <strong>المعيار السادس</strong>
+          <small>ملف PDF للتصفح</small>
+        </span>
+        <span class="open-label">عرض الملف ←</span>
+      </button>
+
+      <button class="criterion-btn" data-file="standard-7.pdf" data-title="المعيار السابع">
+        <span class="pdf-icon">📕</span>
+        <span class="criterion-info">
+          <strong>المعيار السابع</strong>
+          <small>ملف PDF للتصفح</small>
+        </span>
+        <span class="open-label">عرض الملف ←</span>
+      </button>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- نافذة تصفح ملفات PDF -->
+
+<div class="pdf-modal" id="pdfModal" role="dialog" aria-modal="true" aria-label="عارض ملفات PDF">
+
+  <div class="pdf-toolbar">
+
+    <strong id="pdfTitle">ملف المعيار</strong>
+
+    <div class="pdf-actions">
+      <button id="printPdf">🖨 طباعة</button>
+      <button id="closePdf">✕ إغلاق</button>
+    </div>
+
+  </div>
+
+  <iframe
+    class="pdf-frame"
+    id="pdfFrame"
+    title="معاينة ملف PDF"
+  ></iframe>
+
+</div>
+
+<footer>
+  قطاع شئون خدمة المجتمع وتنمية البيئة
+  <br>
+  كلية طب الأسنان – جامعة المنوفية © 2026
+</footer>
+
+<script>
+  const modal = document.getElementById("pdfModal");
+  const frame = document.getElementById("pdfFrame");
+  const title = document.getElementById("pdfTitle");
+
+  document.querySelectorAll(".criterion-btn").forEach(button => {
+    button.addEventListener("click", () => {
+
+      const file = button.dataset.file;
+      const criterion = button.dataset.title;
+
+      title.textContent = criterion;
+
+      frame.src = "environment-files/" + file + "#toolbar=1&navpanes=1";
+
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  function closePdf() {
+    modal.classList.remove("active");
+    frame.src = "about:blank";
+    document.body.style.overflow = "";
+  }
+
+  document.getElementById("closePdf").addEventListener("click", closePdf);
+
+  document.getElementById("printPdf").addEventListener("click", () => {
+    if (frame.contentWindow) {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+    }
+  });
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) closePdf();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal.classList.contains("active")) {
+      closePdf();
+    }
+  });
+</script>
+
+<script type="module" src="js/auth-guard.js"></script>
+
 </body>
 </html>
