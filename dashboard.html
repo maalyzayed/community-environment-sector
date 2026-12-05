@@ -373,8 +373,10 @@
       const criterion = button.dataset.title;
 
       title.textContent = criterion;
+const fileUrl =
+  "https://maalyzayed.github.io/community-environment-sector/environment-files/" + file;
 
-      frame.src = "environment-files/" + file + "#toolbar=1&navpanes=1";
+frame.src = fileUrl + "#toolbar=1&navpanes=1";
 
       modal.classList.add("active");
       document.body.style.overflow = "hidden";
