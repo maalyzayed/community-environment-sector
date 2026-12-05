@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة إدارة مسابقة التميز البيئي</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body{font-family:Tahoma,Arial,sans-serif;background:#f4f8f5;color:#20352b;margin:0}
+    .top{background:#176b4b;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    .wrap{max-width:1100px;margin:35px auto;padding:0 18px}
+    .panel{background:#fff;border-radius:18px;padding:26px;box-shadow:0 8px 28px #183c2b12}
+    .panel h1{color:#176b4b;margin-top:0}
+    .notice{background:#edf7f1;border-right:4px solid #279363;padding:16px;border-radius:10px;line-height:1.9}
+    button{border:0;border-radius:9px;padding:11px 18px;background:#fff;color:#176b4b;font-weight:bold;cursor:pointer}
+    .muted{color:#66756d;line-height:1.9}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div><strong>قطاع شئون خدمة المجتمع وتنمية البيئة</strong><br>كلية طب الأسنان – جامعة المنوفية</div>
+    <button id="logoutButton">تسجيل الخروج</button>
+  </header>
+  <main class="wrap">
+    <section class="panel">
+      <h1>لوحة إدارة مسابقة التميز البيئي</h1>
+      <p class="notice">تم تسجيل الدخول بنجاح. هذه الصفحة محمية بحساب المسؤول المعتمد.</p>
+      <p class="muted">سيتم في الخطوة التالية إضافة صفحات المعايير السبعة ورفع المستندات والأدلة الخاصة بكل معيار، وفقًا للمحتوى الوارد في ملف المسابقة.</p>
+    </section>
+  </main>
+  <script type="module" src="js/auth-guard.js"></script>
+</body>
+</html>
